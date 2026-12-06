@@ -316,6 +316,94 @@ total = 0
    }
   }
  };
+
+ // Read-only classroom examples: students predict in Google Docs, then run and compare.
+ Object.assign(legacy,{
+  'strings-loop-trace':{
+   title:'Strings and For Loops — Trace Check',
+   description:'Working SCHOOL example for checking a completed character-loop trace.',
+   files:{
+    'README.md':`# Strings and For Loops — Check Your Trace
+
+## Purpose
+Use this working example to **check a trace you already completed** in your student activity. This is not another assignment.
+
+## Before running
+1. Open your **Lesson 4** student-activity tab.
+2. Trace each pass of the loop using the word \`SCHOOL\`.
+3. Predict the final value of \`result\` without running the program.
+
+## Check your prediction
+1. Open \`main.py\` beside this README.
+2. Select **Run** to see the output.
+3. Compare the output with your trace.
+4. If they differ, identify the first pass where your trace changed incorrectly, and correct it in your notes.
+
+## Optional exploration
+Change \`word\` to \`"game"\` and predict again before running.
+
+## Remember
+- \`for letter in word\` visits one character at a time.
+- \`result = result + letter\` builds a new string.
+- Python Lab is for self-checking. Complete your official CodeHS and CS50P work separately.
+`,
+    'main.py':`# Lesson 4 — Strings and For Loops
+# Complete your trace in the student activity BEFORE clicking Run.
+word = "SCHOOL"
+result = ""
+
+for letter in word:
+    result = result + letter
+
+print(result)
+`
+   }
+  },
+  'strings-membership-trace':{
+   title:'The in Keyword — Trace Check',
+   description:'Working team vowel-filter example for checking a completed membership trace.',
+   files:{
+    'README.md':`# The in Keyword — Check Your Trace
+
+## Purpose
+Use this working example to **check a trace you already completed** in your student activity. This is not another assignment.
+
+## Before running
+1. Open your **Lesson 5** student-activity tab.
+2. Trace each character in \`team\`.
+3. Predict whether it is a vowel and the value of \`result\` after each pass.
+4. Predict the final output before running.
+
+## Check your prediction
+1. Open \`main.py\` beside this README.
+2. Select **Run**.
+3. Compare the output with your trace.
+4. Correct the first mismatch in your notes and explain why the character was kept or skipped.
+
+## Optional exploration
+Change \`word\` to \`"Music!"\` and predict again. Notice that the exclamation mark remains.
+
+## Remember
+- \`in\` checks whether a character is present.
+- \`not in\` checks whether it is absent.
+- Uppercase and lowercase letters are different.
+- \`result = result + letter\` uses familiar assignment, not a compound operator.
+- Python Lab is for self-checking; complete \`twttr.py\` in CS50 Codespaces.
+`,
+    'main.py':`# Lesson 5 — The in Keyword
+# Complete your trace in the student activity BEFORE clicking Run.
+word = "team"
+result = ""
+
+for letter in word:
+    if letter not in "aeiouAEIOU":
+        result = result + letter
+
+print(result)
+`
+   }
+  }
+ });
  function get(id){
   if(id==='python-skills-pong')id='python-skills-pong-v5';
   if(id==='python-skills-pong-v4')id='python-skills-pong-v5';
