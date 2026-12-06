@@ -253,10 +253,12 @@
 .starter-guide img{display:block;width:100%;height:auto;border-radius:6px}
 .starter-guide p{font-size:13px;line-height:1.45;margin:8px 0}
 @media(max-width:700px){
- .editor-area{flex-direction:column}
- .editor-area>#editor,.editor-area>#fallbackEditor{min-height:0}
- .starter-guide{flex:0 0 auto;max-height:40%;border-right:0;border-bottom:1px solid #354359}
- .starter-guide img{max-width:400px}
+ /* Keep the rendered README beside the editor; scroll horizontally on narrow devices
+    rather than silently switching to a stacked layout. */
+ .editor-area{flex-direction:row;overflow-x:auto;align-items:stretch}
+ .editor-area>#editor,.editor-area>#fallbackEditor{flex:1 0 270px;min-width:270px;min-height:0}
+ .starter-guide{flex:0 0 220px;max-height:none;border-right:1px solid #354359;border-bottom:0}
+ .starter-guide img{max-width:100%}
 }
 
 /* Organized starter template menu */
