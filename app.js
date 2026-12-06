@@ -522,7 +522,7 @@ async function handleAssignmentLink(){
   }
   return;
  }
- const isReadOnlyTraceExample=starter==='strings-loop-trace'||starter==='strings-membership-trace';
+ const isReadOnlyTraceExample=starter==='strings-loop-trace'||starter==='strings-membership-trace'||starter==='exceptions-trace';
  if(!isReadOnlyTraceExample&&!confirm('Create a new project for "'+template.title+'"? Your existing projects will stay saved separately.'))return;
  const entry=template.entryFile&&Object.hasOwn(template.files,template.entryFile)?template.entryFile:Object.keys(template.files).find(name=>name.endsWith('.py'));
  if(!entry)return;
