@@ -408,6 +408,65 @@ print(result)
    }
   }
  });
+
+ // Exception handling demonstration: complete code and trace-first directions.
+ Object.assign(legacy,{
+  'exceptions-trace':{
+   title:'Exceptions — Trace and Check',
+   description:'Explore ValueError and ZeroDivisionError with complete working examples.',
+   files:{
+    'README.md':`# Exceptions — Check Your Trace
+
+## Your goal
+Watch what happens when Python encounters an error and how a matching \`except\` block handles it. This is a self-check, not an extra assignment.
+
+## Before running
+1. Open your Exceptions student activity.
+2. Predict what happens when the first input is \`abc\`.
+3. Predict what happens when the first input is \`5\`.
+
+## Record and inspect a trace
+1. Open \`main.py\` beside this formatted README.
+2. Select **Debug → Record Trace**.
+3. Use **Next** to move through execution one step at a time.
+4. Watch \`text\`, \`number\`, and the path through \`try\` and \`except\`.
+5. Compare what you see with your activity's trace table. Correct the first mismatch.
+6. Select **Run** to confirm the output.
+
+## Explore two error types
+The code uses the same \`try\` / \`except\` pattern for a number conversion and for division by zero. Notice which named exception is handled in each case.
+
+## Optional exploration
+Change \`text\` from \`"abc"\` to \`"5"\`, or change \`divisor\` from \`0\` to \`2\`. Predict before recording another trace.
+
+## Remember
+- \`ValueError\`: conversion fails for invalid text.
+- \`ZeroDivisionError\`: a number is divided by zero.
+- \`except\` runs only when the matching exception occurs.
+- Your official CS50P Fuel Gauge work belongs in Codespaces.
+`,
+    'main.py':`# Exceptions — working examples
+# Predict first. Then use Debug > Record Trace and Next.
+text = "abc"
+
+try:
+    number = int(text)
+    print("Number:", number)
+except ValueError:
+    print("Please enter a whole number.")
+
+numerator = 10
+divisor = 0
+
+try:
+    answer = numerator / divisor
+    print("Answer:", answer)
+except ZeroDivisionError:
+    print("Cannot divide by zero.")
+`
+   }
+  }
+ });
  function get(id){
   if(id==='python-skills-pong')id='python-skills-pong-v5';
   if(id==='python-skills-pong-v4')id='python-skills-pong-v5';
