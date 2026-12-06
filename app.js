@@ -208,7 +208,7 @@ function renderStarterGuide(){
  const guide=filename.endsWith('.py')&&openTabs.includes(readme)?starterGuideParts(files[readme]):null;
  panel.hidden=!guide;panel.textContent='';panel.classList.remove('assessment-compact');if(!guide)return;
  if(folder.startsWith('python-skills-')||activeProjectName.startsWith('python-skills-')){renderCompactAssessment(panel,folder,readme,guide);return;}
- const heading=document.createElement('h2');heading.textContent='YOUR CHALLENGE';
+ const heading=document.createElement('h2');heading.textContent=(activeProjectName==='strings-loop-trace'||activeProjectName==='strings-membership-trace')?'CHECK YOUR TRACE':'YOUR CHALLENGE';
  panel.append(heading);
  const body=document.createElement('div');body.className='starter-guide-text';
  let paragraph=[],code=[],inCode=false,list=null;
@@ -521,7 +521,8 @@ async function handleAssignmentLink(){
   }
   return;
  }
- if(!confirm('Create a new project for "'+template.title+'"? Your existing projects will stay saved separately.'))return;
+ const isReadOnlyTraceExample=starter==='strings-loop-trace'||starter==='strings-membership-trace';
+ if(!isReadOnlyTraceExample&&!confirm('Create a new project for "'+template.title+'"? Your existing projects will stay saved separately.'))return;
  const entry=template.entryFile&&Object.hasOwn(template.files,template.entryFile)?template.entryFile:Object.keys(template.files).find(name=>name.endsWith('.py'));
  if(!entry)return;
  const readme=typeof template.files['README.md']==='string'?'README.md':null;
