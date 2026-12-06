@@ -335,9 +335,11 @@ Use this working example to **check a trace you already completed** in your stud
 
 ## Check your prediction
 1. Open \`main.py\` beside this README.
-2. Select **Run** to see the output.
-3. Compare the output with your trace.
-4. If they differ, identify the first pass where your trace changed incorrectly, and correct it in your notes.
+2. Select **Debug → Record Trace** to record the program's execution.
+3. Use **Next** to move through the trace one step at a time. Watch how \`letter\` and \`result\` change after each loop pass.
+4. Compare the variable values with each row of your trace table in the student activity.
+5. Select **Run** to check the final output.
+6. If your trace differs, correct the first mismatch in your notes.
 
 ## Optional exploration
 Change \`word\` to \`"game"\` and predict again before running.
@@ -376,9 +378,11 @@ Use this working example to **check a trace you already completed** in your stud
 
 ## Check your prediction
 1. Open \`main.py\` beside this README.
-2. Select **Run**.
-3. Compare the output with your trace.
-4. Correct the first mismatch in your notes and explain why the character was kept or skipped.
+2. Select **Debug → Record Trace** to record the program's execution.
+3. Use **Next** to step through the trace. Watch \`letter\` and \`result\` change; notice when a vowel is skipped.
+4. Compare each loop pass with your trace table, including the vowel decision and the value of \`result\`.
+5. Select **Run** to confirm the final output.
+6. Correct the first mismatch in your notes and explain why that character was kept or skipped.
 
 ## Optional exploration
 Change \`word\` to \`"Music!"\` and predict again. Notice that the exclamation mark remains.
