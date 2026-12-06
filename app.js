@@ -205,7 +205,8 @@ function renderCompactAssessment(panel,folder,readme,guide){
 function renderStarterGuide(){
  const panel=$('starterGuide');if(!panel)return;
  const folder=parent(filename),readme=folder?folder+'/README.md':'README.md';
- const guide=filename.endsWith('.py')&&openTabs.includes(readme)?starterGuideParts(files[readme]):null;
+ const isStringsExample=activeProjectName==='strings-loop-trace'||activeProjectName==='strings-membership-trace';
+ const guide=filename.endsWith('.py')&&(openTabs.includes(readme)||isStringsExample)?starterGuideParts(files[readme]):null;
  panel.hidden=!guide;panel.textContent='';panel.classList.remove('assessment-compact');if(!guide)return;
  if(folder.startsWith('python-skills-')||activeProjectName.startsWith('python-skills-')){renderCompactAssessment(panel,folder,readme,guide);return;}
  const heading=document.createElement('h2');heading.textContent=(activeProjectName==='strings-loop-trace'||activeProjectName==='strings-membership-trace')?'CHECK YOUR TRACE':'YOUR CHALLENGE';
