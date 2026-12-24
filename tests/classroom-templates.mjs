@@ -41,7 +41,7 @@ for(const item of all){
   if(!path.endsWith('.py'))continue;
   assert(!/(?:\+\=|\-\=|\*\=|\/\=|\%\=|\/\/\=|\*\*\=|\&\=|\|\=|\^\=|\<\<\=|\>\>\=|\@\=)/.test(source),
    'Compound assignment in '+item.title+' / '+path);
-  assert(!/(?:^|[^a-zA-Z0-9_])[fF](?:\"|')/.test(source),
+  assert(!/(?:^|[^a-zA-Z0-9_"'])[fF](?:\"|')/.test(source),
    'F-string in '+item.title+' / '+path);
  }
 }
@@ -53,6 +53,8 @@ assert(all.every(a=>!a.id.startsWith('cs50p-')));
 assert.equal(templates.get('cs50p-0-indoor'),null,'CS50 lab should not be offered');
 assert(templates.get('hello-world').files['main.py']);
 assert(templates.get('functions-tests').files['test_main.py']);
+assert(templates.get('piano').files['main.py'].includes('AWSEDFTGZHUJK'));
+assert(templates.get('piano').files['README.md'].includes('## 4. Making a tone'));
 assert(templates.get('trace-for-loops').files['README.md']);
 for(const slug of ['boss-battle','track-countdown','xp-tracker','beat-counter','loot-scanner','playlist-preview','enemy-waves','drum-machine']){
  const id='trace-'+slug;
