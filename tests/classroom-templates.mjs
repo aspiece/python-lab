@@ -53,7 +53,7 @@ assert(all.every(a=>!a.id.startsWith('cs50p-')));
 assert.equal(templates.get('cs50p-0-indoor'),null,'CS50 lab should not be offered');
 assert(templates.get('hello-world').files['main.py']);
 assert(templates.get('functions-tests').files['test_main.py']);
-assert(templates.get('piano').files['main.py'].includes('AWSEDFTGZHUJK'));
+assert(templates.get('piano').files['main.py'].includes('A W S E D F T G Z H U J K'));
 assert(templates.get('piano').files['README.md'].includes('## 4. Making a tone'));
 assert(templates.get('trace-for-loops').files['README.md']);
 for(const slug of ['boss-battle','track-countdown','xp-tracker','beat-counter','loot-scanner','playlist-preview','enemy-waves','drum-machine']){
@@ -79,8 +79,8 @@ assert((link.searchParams.get('assignment')||'').length>=6);
 
 elements.templateSearch.value='trace';
 elements.templateSearch.events.input();
-assert.equal(elements.templateGallery.children.filter(x=>x.className==='template-option').length,4,'Trace search did not filter gallery');
-assert.match(elements.templateCount.textContent,/Showing 4 of/);
+assert.equal(elements.templateGallery.children.filter(x=>x.className==='template-option').length,7,'Trace search did not filter gallery');
+assert.match(elements.templateCount.textContent,/Showing 7 of/);
 
 elements.templateSearch.value='';
 elements.templateCategory.value='start';elements.templateCategory.events.change();
