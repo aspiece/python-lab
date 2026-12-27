@@ -61,6 +61,12 @@ window.addEventListener('message',async event=>{
  if(event.source!==parent||event.origin!==origin||event.data?.type!=='startGame'||started)return;
  started=true;
  const run=event.data.run;
+ const header=String(run.code).split(/\r?\n/,8);
+ // Saved copies from the original Snake lesson predate the viewer settings.
+ const originalSnake=header[0]==='# Snake | How does a list move?' &&
+  header[1]==='# Press N three times. Which move keeps the tail?';
+ document.querySelector('.controls').hidden=originalSnake||header.includes('# Python Lab: hide controls');
+ audioButton.hidden=originalSnake||header.includes('# Python Lab: hide audio');
  try{
   if(typeof loadPyodide!=='function')throw Error('Game runtime could not load. Check the CDN connection and try again.');
   const py=await loadPyodide({indexURL:'https://cdn.jsdelivr.net/pyodide/v0.27.7/full/'});

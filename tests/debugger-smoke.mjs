@@ -99,6 +99,8 @@ const snake=cards.find(item=>item.children[0].children[0].textContent==='Snake: 
 assert(snake,'Expected Snake in the template gallery');
 snake.children[0].click();
 assert.equal(installed.id,'snake');
+assert(installed.files['main.py'].includes('# Python Lab: hide controls'));
+assert(installed.files['main.py'].includes('# Python Lab: hide audio'));
 assert(installed.files['main.py'].includes('snake.insert(0, head)'));
 assert(installed.files['README.md'].includes('Predict the next list'));
 const tracing=cards.find(item=>item.children[0].children[0].textContent==='Trace a While Loop');
