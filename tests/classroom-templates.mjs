@@ -47,7 +47,7 @@ for(const item of all){
 }
 
 assert(all.length>=15,'Expected general examples and tracing activities');
-assert(all.every(item=>['start','skills','loops','challenges'].includes(item.category)));
+assert(all.every(item=>['start','skills','loops','challenges','pgzero'].includes(item.category)));
 assert.equal(templates.catalog().find(x=>x.id==='hello-world').category,'start');
 assert(all.every(a=>!a.id.startsWith('cs50p-')));
 assert.equal(templates.get('cs50p-0-indoor'),null,'CS50 lab should not be offered');
@@ -67,7 +67,7 @@ assert.equal(templates.get('cs50p-style'),null,'Old CS50-themed sample should no
 
 let selected=null;
 templates.attach(item=>{selected=item;return true;});
-assert.equal(elements.templateGallery.children.length,all.length+4);
+assert.equal(elements.templateGallery.children.length,all.length+5);
 const card=elements.templateGallery.children[1];
 card.children[0].onclick();
 assert.equal(selected.id,'hello-world');
@@ -86,7 +86,16 @@ elements.templateSearch.value='';
 elements.templateCategory.value='start';elements.templateCategory.events.change();
 assert.equal(elements.templateGallery.children.filter(x=>x.className==='template-option').length,1);
 elements.templateCategory.value='all';
-elements.templateSearch.value='cs50p';
+elements.templateCategory.value='pgzero';elements.templateCategory.events.change();
+assert.equal(elements.templateGallery.children.filter(x=>x.className==='template-option').length,5);
+for(const id of ['pgzero-01-shapes','pgzero-02-click-target','pgzero-03-bounce','pgzero-04-collect']){
+ const template=templates.get(id);
+ for(const file of ['main.py','README.md'])assert.equal(template.files[file],read('templates/'+id+'/'+file));
+ assert.equal(new URL(templates.assignmentUrl(id)).searchParams.get('starter'),id);
+ assert.match(template.files['main.py'],/hide controls/);
+ assert.match(template.files['main.py'],/hide audio/);
+}
+elements.templateCategory.value='all';elements.templateSearch.value='cs50p';
 elements.templateSearch.events.input();
 assert.equal(elements.templateGallery.children.length,1,'Missing no-results notice');
 assert.match(elements.templateGallery.children[0].textContent,/No matching templates/);

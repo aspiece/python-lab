@@ -33,6 +33,10 @@ Classroom allowlisting must be approved by the district. Students should not att
 - Browse a small **Templates** gallery with general Python examples and tracing activities.
 - Share a **general starter-template link** in Canvas. The link creates a separate project on the student's device; it does not include student answers.
 
+## Pygame Zero lessons
+
+The Templates gallery includes a dedicated Pygame Zero Lessons category: Draw a Scene, Click the Target, Bouncing Ball, Collect the Coins, and the existing Move the Ball starter. Each includes a runnable main.py, a README learning sequence, and a shareable starter link. Shape and click lessons need no external media, audio, or extra game buttons. Use Auto run mode.
+
 ## Current starter templates
 
 The gallery groups the available student activities into four categories: **Getting Started**, **Python Skills**, **Loops & Tracing**, and **Practice Challenges**. Use the category dropdown or search to find a starter. Some examples include:

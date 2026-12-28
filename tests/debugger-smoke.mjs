@@ -94,7 +94,7 @@ window.pythonLabDebug.abort();
 let installed=null;
 window.pythonLabTemplates.attach(project=>{installed=project;return true;});
 const cards=elements.templateGallery.children.filter(item=>item.className==='template-option');
-assert.equal(cards.length,28,'Expected all 28 general Python and tracing templates');
+assert.equal(cards.length,32,'Expected all 32 general Python, tracing, and Pygame Zero templates');
 const snake=cards.find(item=>item.children[0].children[0].textContent==='Snake: A Python List in Motion');
 assert(snake,'Expected Snake in the template gallery');
 snake.children[0].click();
